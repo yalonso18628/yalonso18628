@@ -136,4 +136,12 @@ void wingUpdate() {
   }
 }
 ```
+## Mechanical
 
+Figure 1 displays the first draft of our blade mechanism. My partner Sean did an excellent job drafting the initial model of the hinge movement. This model allowed for rotational movement that translated to linear movement. This rotary-to-linear hinge is the core idea and is the part that was kept in the final design. 
+
+In the initial design, a center arm rotates on the servo axis. Two side arms then connect to this center arm, forming a rotating linkage. When the center arm swings, the side arms push the wing bars out to the sides in a straight line.
+
+The final design keeps the hinge but fixes two problems. The first problem was the chassis mounting. The first draft had no good way to hold the motor and hinge to the chassis. The final design adds a bracket that clamps the servo and carries the whole assembly on the robot frame. 
+
+The second issue was screwing the hinge directly to the servo motor. To fix this issue I designed a clamp like system that grips on the 4-pronged Parallax servo horn tightly. The hinge sits on that clamp so the motors rotation transfers smoothly. From the top view, the center arm rotates about 80 degrees to the right. That rotation pushes the wings outward, widening the collection area when a block is detected. 
