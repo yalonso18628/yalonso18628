@@ -14,7 +14,7 @@ The mechanical feature is a servo controlled blade with wings. When a block is d
 
 # System Overview
 
-## Software 
+## Software and Electrical
 
 The robot runs in a fixed sequence. During the 3-second prep, setup() reads the home mat with the color sensor and records whether it is red or blue. It then calibrates the IR sensor on the open floor, and only then starts the 60 second match clock. Once the clock starts, loop() runs over and over, checking sensors and making decisions without every pausing the robot. The main loop checks the QTI border sensors first, so the border detection always takes priority. If either QTI detects the border, the robot enters the "escape routine", where it backs up for 1 second and turns 180 degrees. Next, the loop reads the color sensor every 150 ms. Using a red to blue ratio the robot determines whether it is on the home mat, opponent's mat, or the border, using these sequences to move around the field. 
 
