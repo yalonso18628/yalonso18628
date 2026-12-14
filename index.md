@@ -138,6 +138,12 @@ void wingUpdate() {
 ```
 ## Mechanical
 
-My partner Sean did an excellent job drafting the initial model of the hinge movement. This model allowed for rotational movement that translated to linear movement. This rotary-to-linear hinge is the core idea and is the part that was kept in the final design as shown in the figure. The center arm is printed onto a circular clamp that holds tightly to the 4-pronged blade that came with the Parallax kit. This blade was then mounted to the servo motor. Two other arms connected to the middle arm and works as linkages. These linkages allowed for smooth transitions from circular to linear movement allowing for the wings to expand when the motor turned clock-wise with respect to a top view of the design. The following figures are the final designs that were used for our robot. 
+My partner did an excellent job drafting the initial model of the hinge movement. This model allowed for rotational movement that translated to linear movement. This rotary-to-linear hinge is the core idea and is the part that was kept in the final design as shown in the figure. The center arm is printed onto a circular clamp that holds tightly to the 4-pronged blade that came with the Parallax kit. This blade was then mounted to the servo motor. Two other arms connected to the middle arm and works as linkages. These linkages allowed for smooth transitions from circular to linear movement allowing for the wings to expand when the motor turned clock-wise with respect to a top view of the design. The following figures are the final designs that were used for our robot. 
 
+<img width="562" height="329" alt="Hinge Assembly" src="https://github.com/user-attachments/assets/c662d8ce-dc95-4ca9-b7b9-8e853cc20317" />
 
+<img width="2480" height="1753" alt="Hinge" src="https://github.com/user-attachments/assets/7700ae9b-3c6d-44e2-9b36-1f2a0c7904d2" />
+
+<img width="2480" height="1753" alt="Final Blade Assembly" src="https://github.com/user-attachments/assets/cff09192-0a52-4de4-a1d3-a9167c243334" />
+
+<img width="1649" height="1275" alt="blade" src="https://github.com/user-attachments/assets/fcaf07c0-d33c-436b-aeb1-eafe06c1c463" />
