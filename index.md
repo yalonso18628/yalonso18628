@@ -25,86 +25,86 @@ In regard to the wing opening sequence, the ping works on its own. The ping rang
 The following shows the sections of code that demonstrate how the sensors connect: 
 
 ```python
-// ---------------------------------------------------------------
-// SETUP: runs once at power-on. Everything before startMatchClock()
-// is "free time" and does not count against the 60 s match.
-// ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# SETUP: runs once at power-on. Everything before startMatchClock()
+# is "free time" and does not count against the 60 s match.
+# ---------------------------------------------------------------
 void setup() {
-  // ... pin setup omitted ...
+  # ... pin setup omitted ...
 
   delay(300);
-  calibrateHome();    // Color sensor: reads home mat for 3 s and stores
-                      // whether home is RED or BLUE. This is the reference
-                      // the robot uses later to recognize its own mat.
+  calibrateHome();    # Color sensor: reads home mat for 3 s and stores
+                      # whether home is RED or BLUE. This is the reference
+                      # the robot uses later to recognize its own mat.
 
   servoWing.attach(WING_SIG, WING_US_0DEG, WING_US_180DEG);
-  wingWriteUs(WING_CLOSED_US);   // Park the wing closed before anything else moves
+  wingWriteUs(WING_CLOSED_US);   # Park the wing closed before anything else moves
 
-  calibrateIR();      // IR sensor: reads the open floor 5 times and sets a
-                      // threshold just above it. Anything brighter = object.
+  calibrateIR();      # IR sensor: reads the open floor 5 times and sets a
+                      # threshold just above it. Anything brighter = object.
 
-  startMatchClock();  // t = 0. The 60 s match timer starts here, not at power-on.
-  armAtMs = millis() + START_MS;   // Border sensing waits 900 ms after GO
+  startMatchClock();  # t = 0. The 60 s match timer starts here, not at power-on.
+  armAtMs = millis() + START_MS;   # Border sensing waits 900 ms after GO
 }
 
-// ---------------------------------------------------------------
-// LOOP: runs continuously. Order of checks = priority.
-// ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# LOOP: runs continuously. Order of checks = priority.
+# ---------------------------------------------------------------
 void loop() {
   if (finished) return;
-  if (timeUp()) { finish(); return; }   // 60 s is up: stop and report
+  if (timeUp()) { finish(); return; }   # 60 s is up: stop and report
 
-  wingUpdate();      // Advance the wing timer (open, hold, close, pause).
-                     // Never blocks, so driving continues during the wing motion.
-  motionUpdate();    // Advance the wheel queue (drive for X ms, then next step)
+  wingUpdate();      # Advance the wing timer (open, hold, close, pause).
+                     # Never blocks, so driving continues during the wing motion.
+  motionUpdate();    # Advance the wheel queue (drive for X ms, then next step)
 
-  // 1st priority: QTI border sensors. Black line = escape immediately.
+  # 1st priority: QTI border sensors. Black line = escape immediately.
   if (borderArmed && atBorder()) {
-    if (state != ST_ESCAPE) beginEscape();   // Back up 1 s, turn 180 degrees
+    if (state != ST_ESCAPE) beginEscape();   # Back up 1 s, turn 180 degrees
     return;
   }
 
-  // Every 150 ms: read the color sensor to see which mat we are on.
+  # Every 150 ms: read the color sensor to see which mat we are on.
   if ((state == ST_OUT || state == ST_DELIVER || state == ST_RETURN) &&
       now - lastColor >= MAT_CHECK_MS) {
-    int mm = classifyMat();   // 1 = away (opponent) mat, -1 = home mat, 0 = neither
-    // ... counts hits to confirm the mat before changing state ...
+    int mm = classifyMat();   # 1 = away (opponent) mat, -1 = home mat, 0 = neither
+    # ... counts hits to confirm the mat before changing state ...
   }
 
-  // IR hunt: only while searching (ST_OUT) and IR is not suppressed on mats.
+  # IR hunt: only while searching (ST_OUT) and IR is not suppressed on mats.
   if (state == ST_OUT && !irSuppressed && now - lastScan >= IR_SCAN_GAP) {
-    int hit = scanIR();      // IR returns 2 after two consecutive hits above threshold
+    int hit = scanIR();      # IR returns 2 after two consecutive hits above threshold
 
     if (hit >= 2) {
-      // The IR says "something is there." Ask the ping to confirm distance.
+      # The IR says "something is there." Ask the ping to confirm distance.
       unsigned long echoUs = pingEchoUs();
 
-      // Block = ping echo within 4 inches. Both sensors must agree.
+      # Block = ping echo within 4 inches. Both sensors must agree.
       if (echoUs > 0 && echoUs <= BLOCK_INCHES * PING_INCH_US) {
         grabCount++;
-        regrabBlockedUntil = millis() + REGRAB_SUPPRESS_MS; // Don't re-grab same block
-        wingStart();                         // Open the wings (async, non-blocking)
+        regrabBlockedUntil = millis() + REGRAB_SUPPRESS_MS; # Don't re-grab same block
+        wingStart();                         # Open the wings (async, non-blocking)
         clearQueue();
-        enqueue(DRIVE_PCT, DRIVE_PCT, GRAB_MS);   // Drive forward to scoop the block
+        enqueue(DRIVE_PCT, DRIVE_PCT, GRAB_MS);   # Drive forward to scoop the block
         state = ST_GRAB;
         return;
       }
-      irHits = 0;   // IR saw something, ping didn't agree: not a block, reset
+      irHits = 0;   # IR saw something, ping didn't agree: not a block, reset
     }
   }
 
-  // Ping-only wing trigger: opens the wings when anything is within 6 inches
-  // while the wings are closed and the robot is searching.
+  # Ping-only wing trigger: opens the wings when anything is within 6 inches
+  # while the wings are closed and the robot is searching.
   if (WING_AUTO_FROM_PING && wingState == WING_IDLE && state == ST_OUT &&
       now - lastWingPing >= WING_SCAN_MS) {
     lastWingPing = now;
     if (pingGatedUs() > 0) wingStart();
   }
 
-  // State machine: pick what to do next based on the current state.
+  # State machine: pick what to do next based on the current state.
   switch (state) {
     case ST_OUT:     /* drive forward, slow down (crawl) if IR is seeing something */ break;
-    case ST_GRAB:    if (queueDone) beginDeliver(); break;  // Grab done -> go to away mat
+    case ST_GRAB:    if (queueDone) beginDeliver(); break;  # Grab done -> go to away mat
     case ST_DELIVER: /* drive until away mat confirmed, or give up after 4 s */ break;
     case ST_PUSH:    /* forward 1 s max, reverse 2 s, turn 180 */ break;
     case ST_RETURN:  /* drive forward until home mat is read again */ break;
@@ -112,25 +112,25 @@ void loop() {
   }
 }
 
-// ---------------------------------------------------------------
-// WING SEQUENCER: runs on its own timer, independent of driving.
-// closed (1520 us) -> open (720 us) -> hold 5 s -> close -> pause 1 s
-// ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# WING SEQUENCER: runs on its own timer, independent of driving.
+# closed (1520 us) -> open (720 us) -> hold 5 s -> close -> pause 1 s
+# ---------------------------------------------------------------
 void wingUpdate() {
-  if (wingState == WING_IDLE) return;     // Not moving: nothing to do
-  unsigned long el = millis() - wingPhaseStart;   // Time spent in this phase
+  if (wingState == WING_IDLE) return;     # Not moving: nothing to do
+  unsigned long el = millis() - wingPhaseStart;   # Time spent in this phase
 
   switch (wingState) {
-    case WING_OPENING:   // Wait for the servo to finish its 312 ms swing
+    case WING_OPENING:   # Wait for the servo to finish its 312 ms swing
       if (el >= WING_SLEW_MS) { wingState = WING_HOLDING; wingPhaseStart = millis(); }
       break;
-    case WING_HOLDING:   // Keep wings wide for 5 s to collect blocks
+    case WING_HOLDING:   # Keep wings wide for 5 s to collect blocks
       if (el >= WING_HOLD_MS) { wingWriteUs(WING_CLOSED_US); wingState = WING_CLOSING; wingPhaseStart = millis(); }
       break;
-    case WING_CLOSING:   // Wait for the wing to finish closing
+    case WING_CLOSING:   # Wait for the wing to finish closing
       if (el >= WING_SLEW_MS) { wingState = WING_PAUSING; wingPhaseStart = millis(); }
       break;
-    case WING_PAUSING:   // 1 s rest, then the wing can be triggered again
+    case WING_PAUSING:   # 1 s rest, then the wing can be triggered again
       if (el >= WING_PAUSE_MS) wingState = WING_IDLE;
       break;
   }
