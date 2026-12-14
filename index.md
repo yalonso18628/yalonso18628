@@ -8,6 +8,132 @@ The goal of the "Messy Room Competition" is to build an autonomous robot that ca
 
 The bots must be able to run autonomously using the onboard Arduino, with no wireless control, and no human control during the match. It must be able to sense the border and detect its own half of the mat from the opponent's, and must include a 3-second start up delay. Physical limits include an 8in x 8in starting size, must obtain power from five AA cells, use the parts from the Parallax kit, and remain in a budget under $45. Most importantly, the robot must include at least one unique mechanical feature. 
 
-Our robot uses multiple sensors and one servo driven mechanism. The color sensor sits on the bottom of the bot and reads the starting home mat during the first 3 seconds after the startup delay. Two QTI sensors face down at the front to detect the black border. When either one sees it, the robot backs up and turns. An IR emitter-receiver pair extends out from the body and faces down to detect blocks. A front-facing ping sensor also looks for blocks. The code treats an object as a block only when the ping reads within 5 inches and the IR detects an object at the same time. 
+Our robot uses multiple sensors and one servo driven mechanism. The color sensor sits on the bottom of the bot and reads the starting home mat during the first 3 seconds after the startup delay. Two QTI sensors face down at the front to detect the black border. When either one sees it, the robot backs up and turns. An IR emitter-receiver pair extends out from the body and faces down to detect blocks. A front-facing ping sensor also looks for blocks. The code treats an object as a block only when the ping reads within 4 inches and the IR detects an object at the same time. 
 
 The mechanical feature is a servo controlled blade with wings. When a block is detected, the servo opens the wings wider, widening the collection area so the robot can gather more blocks in one pass. The design covers the rules' requirements for sensing the border, identifying blocks, and including at least one unique mechanical feature. Since the wings only open on detection, the robot stays compact at its 8in x 8in starting size. 
+
+# System Overview
+
+## Software 
+
+The robot runs in a fixed sequence. During the 3-second prep, setup() reads the home mat with the color sensor and records whether it is red or blue. It then calibrates the IR sensor on the open floor, and only then starts the 60 second match clock. Once the clock starts, loop() runs over and over, checking sensors and making decisions without every pausing the robot. The main loop checks the QTI border sensors first, so the border detection always takes priority. If either QTI detects the border, the robot enters the "escape routine", where it backs up for 1 second and turns 180 degrees. Next, the loop reads the color sensor every 150 ms. Using a red to blue ratio the robot determines whether it is on the home mat, opponent's mat, or the border, using these sequences to move around the field. 
+
+The IR and ping sensors work together for block detection. While searching, the IR sensor takes rapid readings and compares them to a calibrated floor so a block must raise a single above the threshold to be detected. Then, the code checks the ping sensor and checks that the echo returns within 4 inches (BLOCK_INCHES = 4). If both agree, the robot counts a grab, drives forward to collect the block. 
+
+In regard to the wing opening sequence, the ping works on its own. The ping range for the wing sequence is set to detect a block under 6 inches for the wings to start to expand. Once this is satisfied the servo motor begins to move to open the wings. The IR and ping only need to agree to trigger a "grab" in the code. 
+
+The following shows the sections of code that demonstrate how the sensors connect: 
+
+```python
+// ---------------------------------------------------------------
+// SETUP: runs once at power-on. Everything before startMatchClock()
+// is "free time" and does not count against the 60 s match.
+// ---------------------------------------------------------------
+void setup() {
+  // ... pin setup omitted ...
+
+  delay(300);
+  calibrateHome();    // Color sensor: reads home mat for 3 s and stores
+                      // whether home is RED or BLUE. This is the reference
+                      // the robot uses later to recognize its own mat.
+
+  servoWing.attach(WING_SIG, WING_US_0DEG, WING_US_180DEG);
+  wingWriteUs(WING_CLOSED_US);   // Park the wing closed before anything else moves
+
+  calibrateIR();      // IR sensor: reads the open floor 5 times and sets a
+                      // threshold just above it. Anything brighter = object.
+
+  startMatchClock();  // t = 0. The 60 s match timer starts here, not at power-on.
+  armAtMs = millis() + START_MS;   // Border sensing waits 900 ms after GO
+}
+
+// ---------------------------------------------------------------
+// LOOP: runs continuously. Order of checks = priority.
+// ---------------------------------------------------------------
+void loop() {
+  if (finished) return;
+  if (timeUp()) { finish(); return; }   // 60 s is up: stop and report
+
+  wingUpdate();      // Advance the wing timer (open, hold, close, pause).
+                     // Never blocks, so driving continues during the wing motion.
+  motionUpdate();    // Advance the wheel queue (drive for X ms, then next step)
+
+  // 1st priority: QTI border sensors. Black line = escape immediately.
+  if (borderArmed && atBorder()) {
+    if (state != ST_ESCAPE) beginEscape();   // Back up 1 s, turn 180 degrees
+    return;
+  }
+
+  // Every 150 ms: read the color sensor to see which mat we are on.
+  if ((state == ST_OUT || state == ST_DELIVER || state == ST_RETURN) &&
+      now - lastColor >= MAT_CHECK_MS) {
+    int mm = classifyMat();   // 1 = away (opponent) mat, -1 = home mat, 0 = neither
+    // ... counts hits to confirm the mat before changing state ...
+  }
+
+  // IR hunt: only while searching (ST_OUT) and IR is not suppressed on mats.
+  if (state == ST_OUT && !irSuppressed && now - lastScan >= IR_SCAN_GAP) {
+    int hit = scanIR();      // IR returns 2 after two consecutive hits above threshold
+
+    if (hit >= 2) {
+      // The IR says "something is there." Ask the ping to confirm distance.
+      unsigned long echoUs = pingEchoUs();
+
+      // Block = ping echo within 4 inches. Both sensors must agree.
+      if (echoUs > 0 && echoUs <= BLOCK_INCHES * PING_INCH_US) {
+        grabCount++;
+        regrabBlockedUntil = millis() + REGRAB_SUPPRESS_MS; // Don't re-grab same block
+        wingStart();                         // Open the wings (async, non-blocking)
+        clearQueue();
+        enqueue(DRIVE_PCT, DRIVE_PCT, GRAB_MS);   // Drive forward to scoop the block
+        state = ST_GRAB;
+        return;
+      }
+      irHits = 0;   // IR saw something, ping didn't agree: not a block, reset
+    }
+  }
+
+  // Ping-only wing trigger: opens the wings when anything is within 6 inches
+  // while the wings are closed and the robot is searching.
+  if (WING_AUTO_FROM_PING && wingState == WING_IDLE && state == ST_OUT &&
+      now - lastWingPing >= WING_SCAN_MS) {
+    lastWingPing = now;
+    if (pingGatedUs() > 0) wingStart();
+  }
+
+  // State machine: pick what to do next based on the current state.
+  switch (state) {
+    case ST_OUT:     /* drive forward, slow down (crawl) if IR is seeing something */ break;
+    case ST_GRAB:    if (queueDone) beginDeliver(); break;  // Grab done -> go to away mat
+    case ST_DELIVER: /* drive until away mat confirmed, or give up after 4 s */ break;
+    case ST_PUSH:    /* forward 1 s max, reverse 2 s, turn 180 */ break;
+    case ST_RETURN:  /* drive forward until home mat is read again */ break;
+    case ST_ESCAPE:  /* after backing up, return to search, or retry up to 3 times */ break;
+  }
+}
+
+// ---------------------------------------------------------------
+// WING SEQUENCER: runs on its own timer, independent of driving.
+// closed (1520 us) -> open (720 us) -> hold 5 s -> close -> pause 1 s
+// ---------------------------------------------------------------
+void wingUpdate() {
+  if (wingState == WING_IDLE) return;     // Not moving: nothing to do
+  unsigned long el = millis() - wingPhaseStart;   // Time spent in this phase
+
+  switch (wingState) {
+    case WING_OPENING:   // Wait for the servo to finish its 312 ms swing
+      if (el >= WING_SLEW_MS) { wingState = WING_HOLDING; wingPhaseStart = millis(); }
+      break;
+    case WING_HOLDING:   // Keep wings wide for 5 s to collect blocks
+      if (el >= WING_HOLD_MS) { wingWriteUs(WING_CLOSED_US); wingState = WING_CLOSING; wingPhaseStart = millis(); }
+      break;
+    case WING_CLOSING:   // Wait for the wing to finish closing
+      if (el >= WING_SLEW_MS) { wingState = WING_PAUSING; wingPhaseStart = millis(); }
+      break;
+    case WING_PAUSING:   // 1 s rest, then the wing can be triggered again
+      if (el >= WING_PAUSE_MS) wingState = WING_IDLE;
+      break;
+  }
+}
+```
+
