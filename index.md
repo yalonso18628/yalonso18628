@@ -163,11 +163,7 @@ This design was the core foundation for the final version.
 | PING Sensor Mounting | Taped to the front of the blade. The tape failed, causing the sensor to fall and produce inconsistent readings. The setup was also visually unappealing. | A dedicated slot holds the sensor in place and can be screwed in. |
 
 <p align="center">
-<img width="562" height="329" alt="Hinge Assembly" src="https://github.com/user-attachments/assets/c662d8ce-dc95-4ca9-b7b9-8e853cc20317" />
-</p>
-
-<p align="center">
-<img width="562" height="329" alt="Hinge" src="https://github.com/user-attachments/assets/7700ae9b-3c6d-44e2-9b36-1f2a0c7904d2" />
+<img width="562" height="329" alt="blade" src="https://github.com/user-attachments/assets/fcaf07c0-d33c-436b-aeb1-eafe06c1c463" />
 </p>
 
 <p align="center">
@@ -175,5 +171,9 @@ This design was the core foundation for the final version.
 </p>
 
 <p align="center">
-<img width="562" height="329" alt="blade" src="https://github.com/user-attachments/assets/fcaf07c0-d33c-436b-aeb1-eafe06c1c463" />
+<img width="562" height="329" alt="Hinge Assembly" src="https://github.com/user-attachments/assets/c662d8ce-dc95-4ca9-b7b9-8e853cc20317" />
+</p>
+
+<p align="center">
+<img width="562" height="329" alt="Hinge" src="https://github.com/user-attachments/assets/7700ae9b-3c6d-44e2-9b36-1f2a0c7904d2" />
 </p>
