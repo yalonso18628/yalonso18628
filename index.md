@@ -14,7 +14,7 @@ The mechanical feature is a servo controlled blade with wings. When a block is d
 
 # System Overview
 
-## Software and Electrical:
+## Software and Electrical
 
 The robot runs in a fixed sequence. During the 3-second prep, setup() reads the home mat with the color sensor and records whether it is red or blue. It then calibrates the IR sensor on the open floor, and only then starts the 60 second match clock. Once the clock starts, loop() runs over and over, checking sensors and making decisions without every pausing the robot. The main loop checks the QTI border sensors first, so the border detection always takes priority. If either QTI detects the border, the robot enters the "escape routine", where it backs up for 1 second and turns 180 degrees. Next, the loop reads the color sensor every 150 ms. Using a red to blue ratio the robot determines whether it is on the home mat, opponent's mat, or the border, using these sequences to move around the field. 
 
@@ -136,11 +136,15 @@ void wingUpdate() {
   }
 }
 ```
-## Mechanical:
+## Mechanical
 
 My partner did an excellent job drafting the initial model of the hinge movement. This model allowed for rotational movement that translated to linear movement. This rotary-to-linear hinge is the core idea and is the part that was kept in the final design as shown in the figures below. The center arm is printed onto a circular clamp that holds tightly to the 4-pronged blade that came with the Parallax kit. This blade was then mounted to the servo motor. Two other arms connected to the middle arm and worked as linkages. These linkages allowed for smooth transitions from circular to linear movement allowing for the wings to expand when the motor turned clock-wise with respect to a top view of the design. The following figures are the final designs that were used for our robot. 
 
-## Design and Development Process:
+<p align="center">
+<img width="1844" height="1844" alt="IMG_20261211_195328857" src="https://github.com/user-attachments/assets/3d5277f1-3358-4f73-a447-0f7ca736d843" />
+</p>
+
+## Design and Development Process
 
 ### Team Workflow:
 
@@ -190,17 +194,17 @@ I dimensions each part incrementally:
 ## Sensing and Control Strategy 
 The work was split the same way as the mechanical design. My partner wrote the code for each sensor, and I unified them into a single system.
 
-### Motion Control
+### Motion Control:
 I handled the motion first. I tested the continous servo motors in different configureations to see how their orientation affected behavior. We settled on a front-facing motor layout. I then calibrated:
 - The spin direction ecah motoro needed to drive the robot forward.
 - The speed needed for each individual motor in order to travel in a straight line.
 
-### Sensor Calibration 
+### Sensor Calibration: 
 After receiving my partner's base code for the color, IR, and PING sensors, I calibrated each one for gameplay:
 - **Color Sensor**: Calibrated during lecture to identify which side of the mat is our home mat.
 - **IR and Ping Sensors**: Calibrated to work together to detect a block. When both confirm a block, the robot signals the wing servo to open the wings and run.
 
-### Approach 
+### Approach: 
 As with the mechanical design, I started small, validating each component individually with my partners help, then scaled up to a final unified program. 
  
 ## Testing and Performance
@@ -225,7 +229,7 @@ https://github.com/user-attachments/assets/38c23491-5d62-4de3-94a8-1d549beeacc1
 
 - **Color Sensor Failure**: The robot was meant to drive into the opposing side for a few seconds, then stop to keep blocks from sliding off the mat. During the matches it went all the way into the opposing side. The sensor worked correctly during calibration, as seen below, and only once in a random match.
 
-## Suspected Cause:
+## Suspected Cause
 The team could not confirm the cause. The most likely explanation is the sensor's position. It was taped to the bottom of the bracket instead of being securely screwed in, so its height or angle my have changed between runs. 
 
 
