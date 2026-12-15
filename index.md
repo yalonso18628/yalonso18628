@@ -138,7 +138,7 @@ void wingUpdate() {
 ```
 ## Mechanical
 
-My partner did an excellent job drafting the initial model of the hinge movement. This model allowed for rotational movement that translated to linear movement. This rotary-to-linear hinge is the core idea and is the part that was kept in the final design as shown in the figures below. The center arm is printed onto a circular clamp that holds tightly to the 4-pronged blade that came with the Parallax kit. This blade was then mounted to the servo motor. Two other arms connected to the middle arm and worked as linkages. These linkages allowed for smooth transitions from circular to linear movement allowing for the wings to expand when the motor turned clock-wise with respect to a top view of the design. The following figures are the final designs that were used for our robot. 
+My partner did an excellent job drafting the initial model of the hinge movement. This model allowed for rotational movement that translated to linear movement. This rotary-to-linear hinge is the core idea and is the part that was kept in the final design as shown in the figures below. The center arm is printed onto a circular clamp that holds tightly to the 4-pronged blade that came with the Parallax kit. This blade was then mounted to the servo motor. Two other arms connected to the middle arm and worked as linkages. These linkages allowed for smooth transitions from circular to linear movement allowing for the wings to expand when the motor turned clock-wise with respect to a top view of the design. The following image is the final design used for the robot. 
 
 <p align="center">
 <img width="500" height="500" alt="IMG_20261211_195328857" src="https://github.com/user-attachments/assets/3d5277f1-3358-4f73-a447-0f7ca736d843" />
