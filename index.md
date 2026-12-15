@@ -2,7 +2,7 @@
 layout: default
 ---
 
-# Project Introduction
+# Mechatronics Final Report
 
 The goal of the "Messy Room Competition" is to build an autonomous robot that can clean half of a 4ft x 4ft field better than its opponent. Each bot will start with ten 1in foam cubes on their side. In each match, the team with fewer cubes left on their side wins. The bots must be able to detect the black border of the mat, its starting half of the mat (blue or red), and be able to navigate and push cubes while avoiding collisions and out of bounds areas. 
 
