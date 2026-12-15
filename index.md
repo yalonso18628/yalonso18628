@@ -156,3 +156,25 @@ My partner did an excellent job drafting the initial model of the hinge movement
 <img width="562" height="329" alt="blade" src="https://github.com/user-attachments/assets/fcaf07c0-d33c-436b-aeb1-eafe06c1c463" />
 </p>
 
+## Design and Development Process
+
+### Team Workflow 
+
+The team divided responsibilities by role. My partner created the initial designs, and I finalized them. We decided on this since I had access to a personal 3D printer, which made it faster to fine-tune dimensions and components when needed. 
+
+### Baseline Design 
+
+My partners initial design established the core mechanism, including:
+- A rotary-to-linear hinge
+- Wings connected to a center blade
+This design was the core foundation for the final version.
+
+### Design Changes 
+
+| Issue | Original Design | Revised Design |
+|-------|-----------------|----------------|
+| Blade Retention | Blades opened sideways with no connection to the center blade, so they fell under gravity when printed | Each wing has a cavity that the center blade slides into and out of freely | 
+| Hinge-to-motor Attachment | The middle hinge was screwed directly into the servo, but the available screws did not fit | A clamp joins the hinge to the motor |
+| Motor to Chassis Attachment | Not addressed in the original design | A bracket with oversized screw holes secured the motor. An oval extrusion acted as a slot that seats the assembly snugly into the chassis |
+| PING Sensor Mounting | Taped to the front of the blade. The tape failed, causing the sensor to fall and produce inconsistent readings. The setup was also visually unappealing. | A dedicated slot holds the sensor in place and can be screwed in. |
+
