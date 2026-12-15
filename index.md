@@ -203,3 +203,33 @@ After receiving my partner's base code for the color, IR, and PING sensors, I ca
 ### Approach 
 As with the mechanical design, I started small, validating each component individually with my partners help, then scaled up to a final unified program. 
  
+## Testing and Performance
+### During the Competition:
+- **Working**: The robot identified the mat color to determine its home base, and detected the black borders to turn around.
+- **Failure**: The blades did not open correctly, due to an issue with the original design.
+
+### After the Competition:
+- We switched to the final blade design which worked reliably.
+
+### Demonstrated Sequence:
+1. **Start Delay**: The robot reads the mat color to determine its side.
+2. **Block Detection**: The IR and PING sensors detect the block.
+3. **Capture**: The wings open wide to take the block.
+4. **Return**: The robot carries the block to the opposite side and returns when it detects the black border.
+
+ADD VIDEO
+
+## Reflection
+### Summary:
+- **Blade Failure**: The main problem at the competition. The blade was fixed after the event using the final design, and it worked as shown in the above video. 
+
+- **Color Sensor Failure**: The robot was meant to drive into the opposing side for a few seconds, then stop to keep blocks from sliding off the mat. During the matches it went all the way into the opposing side. The sensor worked correctly during calibration, as seen below, and only once in a random match.
+
+## Suspected Cause:
+The team could not confirm the cause. The most likely explanation is the sensor's position. It was taped to the bottom of the bracket instead of being securely screwed in, so its height or angle my have changed between runs. 
+
+
+
+https://github.com/user-attachments/assets/6899aea6-1df7-45f5-a28b-df50db7cded1
+
+
