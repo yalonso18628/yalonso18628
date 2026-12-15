@@ -183,7 +183,7 @@ This design was the core foundation for the final version.
 </p>
 
 ### Finalization Process: 
-I dimensions each part incrementally:
+Each part was dimensioned incrementally:
 1. Printed a test slot sized for the PING sensor.
 2. Printed a test slot sized for the motor.
 3. Combined the two in an assembly and printed them together.
