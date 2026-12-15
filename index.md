@@ -177,3 +177,29 @@ This design was the core foundation for the final version.
 <p align="center">
 <img width="562" height="329" alt="Hinge" src="https://github.com/user-attachments/assets/7700ae9b-3c6d-44e2-9b36-1f2a0c7904d2" />
 </p>
+
+### Finalization Process 
+I dimensions each part incrementally:
+1. Printed a test slot sized for the PING sensor.
+2. Printed a test slot sized for the motor.
+3. Combined the two in an assembly and printed them together.
+4. Repeated this process for each subsequent component until the full assembly was complete.
+
+ This approach prevented a single failed print from wasting hours of work. Printing the full design at once would have risked discovering a dimensional error of only a few millimeters after the entire part was finished. 
+
+## Sensing and Control Strategy 
+The work was split the same way as the mechanical design. My partner wrote the code for each sensor, and I unified them into a single system.
+
+### Motion Control
+I handled the motion first. I tested the continous servo motors in different configureations to see how their orientation affected behavior. We settled on a front-facing motor layout. I then calibrated:
+- The spin direction ecah motoro needed to drive the robot forward.
+- The speed needed for each individual motor in order to travel in a straight line.
+
+### Sensor Calibration 
+After receiving my partner's base code for the color, IR, and PING sensors, I calibrated each one for gameplay:
+- **Color Sensor**: Calibrated during lecture to identify which side of the mat is our home mat.
+- **IR and Ping Sensors**: Calibrated to work together to detect a block. When both confirm a block, the robot signals the wing servo to open the wings and run.
+
+### Approach 
+As with the mechanical design, I started small, validating each component individually with my partners help, then scaled up to a final unified program. 
+ 
