@@ -14,7 +14,7 @@ The mechanical feature is a servo controlled blade with wings. When a block is d
 
 # System Overview
 
-## Software and Electrical
+## Software and Electrical:
 
 The robot runs in a fixed sequence. During the 3-second prep, setup() reads the home mat with the color sensor and records whether it is red or blue. It then calibrates the IR sensor on the open floor, and only then starts the 60 second match clock. Once the clock starts, loop() runs over and over, checking sensors and making decisions without every pausing the robot. The main loop checks the QTI border sensors first, so the border detection always takes priority. If either QTI detects the border, the robot enters the "escape routine", where it backs up for 1 second and turns 180 degrees. Next, the loop reads the color sensor every 150 ms. Using a red to blue ratio the robot determines whether it is on the home mat, opponent's mat, or the border, using these sequences to move around the field. 
 
@@ -136,24 +136,24 @@ void wingUpdate() {
   }
 }
 ```
-## Mechanical
+## Mechanical:
 
 My partner did an excellent job drafting the initial model of the hinge movement. This model allowed for rotational movement that translated to linear movement. This rotary-to-linear hinge is the core idea and is the part that was kept in the final design as shown in the figures below. The center arm is printed onto a circular clamp that holds tightly to the 4-pronged blade that came with the Parallax kit. This blade was then mounted to the servo motor. Two other arms connected to the middle arm and worked as linkages. These linkages allowed for smooth transitions from circular to linear movement allowing for the wings to expand when the motor turned clock-wise with respect to a top view of the design. The following figures are the final designs that were used for our robot. 
 
-## Design and Development Process
+## Design and Development Process:
 
-### Team Workflow 
+### Team Workflow:
 
 The team divided responsibilities by role. My partner created the initial designs, and I finalized them. We decided on this since I had access to a personal 3D printer, which made it faster to fine-tune dimensions and components when needed. 
 
-### Baseline Design 
+### Baseline Design:
 
 My partners initial design established the core mechanism, including:
 - A rotary-to-linear hinge
 - Wings connected to a center blade
 This design was the core foundation for the final version.
 
-### Design Changes 
+### Design Changes: 
 
 | Issue | Original Design | Revised Design |
 |-------|-----------------|----------------|
@@ -178,7 +178,7 @@ This design was the core foundation for the final version.
 <img width="562" height="329" alt="Hinge" src="https://github.com/user-attachments/assets/7700ae9b-3c6d-44e2-9b36-1f2a0c7904d2" />
 </p>
 
-### Finalization Process 
+### Finalization Process: 
 I dimensions each part incrementally:
 1. Printed a test slot sized for the PING sensor.
 2. Printed a test slot sized for the motor.
@@ -217,7 +217,7 @@ As with the mechanical design, I started small, validating each component indivi
 3. **Capture**: The wings open wide to take the block.
 4. **Return**: The robot carries the block to the opposite side and returns when it detects the black border.
 
-ADD VIDEO
+https://github.com/user-attachments/assets/38c23491-5d62-4de3-94a8-1d549beeacc1
 
 ## Reflection
 ### Summary:
